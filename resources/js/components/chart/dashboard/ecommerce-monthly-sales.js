@@ -18,7 +18,7 @@ export default (el) => {
         },
         dataLabels: {
             enabled: true,
-            formatter: (val) => `${(val / 100).toFixed(1)}%`,
+            formatter: (val) => val,
             offsetY: -20,
             style: { fontSize: '12px', fontFamily: 'Outfit, sans-serif', fontWeight: 400, colors: [dark ? '#94A3B8' : '#364153'] },
             dropShadow: { enabled: false },
@@ -31,7 +31,7 @@ export default (el) => {
             labels: { style: { colors: dark ? '#94A3B8' : '#364153', fontFamily: 'Outfit, sans-serif' } },
         },
         legend: { show: false },
-        yaxis: { max: 420, min: 0, tickAmount: 4, labels: { show: false } },
+        yaxis: { min: 0, forceNiceScale: true, labels: { show: false } },
         grid: {
             borderColor: dark ? '#1E2640' : '#F3F4F6',
             strokeDashArray: 0,
@@ -53,6 +53,6 @@ export default (el) => {
                 ],
             },
         },
-        tooltip: { x: { show: false }, y: { formatter: (val) => `${(val / 100).toFixed(1)}%` } },
+        tooltip: { x: { show: false }, y: { formatter: (val) => val } },
     }));
 };

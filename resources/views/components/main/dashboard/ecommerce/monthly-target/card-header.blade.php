@@ -1,11 +1,11 @@
 @use('App\Support\Ui\ButtonVariants')
 <div class="flex justify-between">
     <div>
-        <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">
-            {{ __('ecommerce.monthlyTarget.title') }}
+        <h3 class="text-lg font-semibold text-gray-800">
+            {{ __('ecommerce.crm.taskCompletion') }}
         </h3>
-        <p class="mt-1 text-sm font-normal text-gray-500 dark:text-gray-400">
-            {{ __('ecommerce.monthlyTarget.subtitle') }}
+        <p class="mt-1 text-sm font-normal text-gray-500">
+            {{ __('ecommerce.crm.taskCompletionSubtitle') }}
         </p>
     </div>
 

@@ -1,47 +1,45 @@
 <?php
 
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-// dashboard pages
+
+
 Route::get('/', function () {
-    return redirect()->route('ecommerce');
-})->name('dashboard');
+    return redirect()->route('login');
+})->name('home');
 
-Route::get('/ecommerce', function () {
-    return view('pages.dashboard.ecommerce', ['title' => 'E-commerce Dashboard']);
-})->name('ecommerce');
+Route::get('/ecommerce', DashboardController::class)
+    ->middleware('auth')
+    ->name('ecommerce');
 
-// calendar pages
 Route::get('/calendar', function () {
     return view('pages.calendar', ['title' => 'Calendar']);
 })->name('calendar');
 
-// profile pages
 Route::get('/profile', function () {
     return view('pages.profile', ['title' => 'Profile']);
 })->name('profile');
 
-// form pages
 Route::get('/form-elements', function () {
     return view('pages.forms.form-elements', ['title' => 'Form Elements']);
 })->name('form-elements');
 
-// tables pages
 Route::get('/basic-tables', function () {
     return view('pages.tables.basic-tables', ['title' => 'Basic Tables']);
 })->name('basic-tables');
 
-// pages
 Route::get('/blank', function () {
     return view('pages.pages.blank', ['title' => 'Blank']);
 })->name('blank');
 
-// error pages
 Route::get('/error-404', function () {
     return view('pages.errors.error-404', ['title' => 'Error 404']);
 })->name('error-404');
 
-// chart pages
 Route::get('/line-chart', function () {
     return view('pages.chart.line-chart', ['title' => 'Line Chart']);
 })->name('line-chart');
@@ -50,7 +48,6 @@ Route::get('/bar-chart', function () {
     return view('pages.chart.bar-chart', ['title' => 'Bar Chart']);
 })->name('bar-chart');
 
-// authentication pages
 Route::get('/signin', function () {
     return view('pages.auth.signin', ['title' => 'Sign In']);
 })->name('signin');
@@ -59,11 +56,6 @@ Route::get('/signup', function () {
     return view('pages.auth.signup', ['title' => 'Sign Up']);
 })->name('signup');
 
-Route::post('/logout', function () {
-    return redirect()->route('signin');
-})->name('logout');
-
-// ui elements pages
 Route::get('/alerts', function () {
     return view('pages.ui-elements.alerts', ['title' => 'Alerts']);
 })->name('alerts');
@@ -88,5 +80,22 @@ Route::get('/videos', function () {
     return view('pages.ui-elements.videos', ['title' => 'Videos']);
 })->name('videos');
 
-// legacy URLs
 Route::redirect('/badges', '/badge');
+
+Route::resource('customers', CustomerController::class)->middleware('auth');
+Route::resource('contacts', ContactController::class)->middleware('auth');
+
+Route::middleware('auth')->prefix('account')->group(function () {
+    Route::get('/ecommerce', DashboardController::class)->name('dashboard');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
+
+    Route::patch('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
+
+    Route::delete('/profile', [ProfileController::class, 'destroy'])
+        ->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';

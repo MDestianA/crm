@@ -34,7 +34,7 @@ return [
         'description' => 'This is Laravel Calender page for TailAdmin Tailwind CSS Admin Dashboard Template',
     ],
     '/ecommerce' => [
-        'title' => 'Laravel E-commerce Dashboard | TailAdmin - Laravel Dashboard Template',
+        'title' => 'Dashboard',
         'description' => 'This is Laravel Home for TailAdmin Dashboard Template',
     ],
     '/error-404' => [
@@ -57,7 +57,7 @@ return [
         'title' => 'Profile | TailAdmin - Laravel Admin Dashboard Template',
         'description' => 'Manage your personal information, security settings, and preference on the TailAdmin Profile page.',
     ],
-    '/signin' => [
+    '/' => [
         'title' => 'Laravel SignIn Page | TailAdmin - Laravel Dashboard Template',
         'description' => 'This is Laravel Signin Page TailAdmin Dashboard Template',
     ],

@@ -1,26 +1,21 @@
+@props(['dashboardData'])
 @php
     $stats = [
-        ['key' => 'target', 'value' => '$20K', 'trend' => 'down'],
-        ['key' => 'revenue', 'value' => '$70K', 'trend' => 'up'],
-        ['key' => 'today', 'value' => '$30K', 'trend' => 'up'],
+        ['key' => 'completedTasks', 'value' => $dashboardData['completedTaskTotal']],
+        ['key' => 'totalTasks', 'value' => $dashboardData['taskTotal']],
     ];
 @endphp
 <div class="flex items-center justify-center gap-5 px-6 py-3 sm:gap-8 sm:py-5">
     @foreach ($stats as $index => $stat)
         @if ($index > 0)
-            <div class="h-7 w-px bg-gray-200 dark:bg-gray-800"></div>
+            <div class="h-7 w-px bg-gray-200"></div>
         @endif
         <div>
-            <p class="mb-1 text-center text-xs text-gray-500 sm:text-sm dark:text-gray-400">
-                {{ __('ecommerce.monthlyTarget.' . $stat['key']) }}
+            <p class="mb-1 text-center text-xs text-gray-500 sm:text-sm">
+                {{ $stat['key'] === 'completedTasks' ? 'Tugas Selesai' : 'Total Tugas' }}
             </p>
-            <p class="flex items-center justify-center gap-1 text-base font-semibold text-gray-800 sm:text-lg dark:text-white/90">
+            <p class="flex items-center justify-center gap-1 text-base font-semibold text-gray-800 sm:text-lg">
                 {{ $stat['value'] }}
-                @if ($stat['trend'] === 'up')
-                    <x-svg.arrow-up class="text-green-500" />
-                @else
-                    <x-svg.arrow-down class="text-red-500" />
-                @endif
             </p>
         </div>
     @endforeach

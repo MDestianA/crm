@@ -1,7 +1,7 @@
 @use('App\Support\Ui\ButtonVariants')
 <div class="flex items-center justify-between">
-    <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">
-        {{ __('ecommerce.monthlySales.title') }}
+    <h3 class="text-lg font-semibold text-gray-800">
+        {{ __('ecommerce.crm.customers') }}
     </h3>
 
     <x-ui.dropdown-menu>

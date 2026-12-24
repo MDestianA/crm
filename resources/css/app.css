@@ -13,6 +13,30 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Keep legacy and shared components in sync with the selected color scheme. */
+.dark [class~="bg-white"] {
+  background-color: var(--color-gray-800) !important;
+}
+
+.dark [class~="bg-gray-50"] {
+  background-color: var(--color-gray-900) !important;
+}
+
+.dark [class~="bg-gray-100"] {
+  background-color: var(--color-gray-800) !important;
+}
+
+/* Keep muted gray text readable against dark surfaces across legacy views. */
+.dark [class~="text-gray-400"],
+.dark [class~="text-gray-500"],
+.dark [class~="text-gray-600"],
+.dark [class~="text-gray-700"],
+.dark [class~="text-gray-800"],
+.dark [class~="text-gray-900"],
+.dark [class~="text-gray-950"] {
+  color: var(--color-gray-200) !important;
+}
+
 @theme {
   --font-*: initial;
   --font-outfit: Outfit, sans-serif;
