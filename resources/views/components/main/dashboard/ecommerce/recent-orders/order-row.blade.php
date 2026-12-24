@@ -1,32 +1,20 @@
-@props(['order'])
+@props(['task'])
 @php
-    $statusColor = $order['status'] === 'delivered' ? 'success' : ($order['status'] === 'pending' ? 'warning' : 'error');
+    $statusColor = $task->status === 'Completed' ? 'success' : ($task->status === 'Pending' ? 'warning' : 'primary');
 @endphp
 <tr>
-    <td class="py-3">
-        <div class="flex items-center gap-3">
-            <div class="h-12.5 w-12.5 overflow-hidden rounded-md">
-                <img width="50" height="50" src="{{ $order['image'] }}" class="h-12.5 w-12.5" alt="{{ $order['name'] }}" />
-            </div>
-            <div>
-                <p class="text-sm font-medium text-gray-800">
-                    {{ $order['name'] }}
-                </p>
-                <span class="text-xs text-gray-500">
-                    {{ \App\Support\I18n::t('ecommerce.recentOrders.variants', ['count' => $order['variants']]) }}
-                </span>
-            </div>
-        </div>
+    <td class="py-3 text-sm font-medium text-gray-800">
+        <a href="{{ route('tasks.show', $task) }}" class="hover:text-brand-600">{{ $task->title }}</a>
     </td>
     <td class="py-3 text-sm text-gray-500">
-        {{ __('ecommerce.recentOrders.categories.' . $order['category']) }}
+        {{ $task->assignee?->name ?? '—' }}
     </td>
     <td class="py-3 text-sm text-gray-500">
-        {{ $order['price'] }}
+        {{ $task->due_date?->locale('id')->translatedFormat('d F Y, H:i') ?? '—' }}
     </td>
     <td class="py-3 text-sm text-gray-500">
         <x-ui.badge size="sm" :color="$statusColor">
-            {{ __('ecommerce.recentOrders.statuses.' . $order['status']) }}
+            {{ $task->status }}
         </x-ui.badge>
     </td>
 </tr>

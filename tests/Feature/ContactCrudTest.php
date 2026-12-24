@@ -23,10 +23,12 @@ it('serves contact pages from the named resource routes to authenticated users',
         'position' => 'Manager',
         'email' => 'ayu@example.test',
     ]);
+    $contact->forceFill(['created_at' => '2026-12-25 14:30:00'])->save();
 
     $this->actingAs($user)->get(route('contacts.index'))->assertOk()->assertSee('Ayu Contact');
     $this->actingAs($user)->get(route('contacts.create'))->assertOk()->assertSee('customer_id');
-    $this->actingAs($user)->get(route('contacts.show', $contact))->assertOk()->assertSee('Ayu Contact');
+    $this->actingAs($user)->get(route('contacts.show', $contact))
+        ->assertOk()->assertSee('Ayu Contact')->assertSee('25 Desember 2026, 14:30');
     $this->actingAs($user)->get(route('contacts.edit', $contact))->assertOk()->assertSee('Ayu Contact');
 });
 

@@ -68,8 +68,9 @@ class CustomerController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['nullable', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:255'],
-            'position' => ['nullable', 'string'],
-            
+            'address' => ['nullable', 'string'],
+            'type' => ['required', 'in:Company,Individual'],
+            'status' => ['required', 'in:Prospect,Active,Inactive'],
         ]);
 
         $customer->update($validated);

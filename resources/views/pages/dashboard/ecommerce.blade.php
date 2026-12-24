@@ -19,7 +19,7 @@
     </div>
 
     <div class="col-span-12 xl:col-span-7">
-      <x-main.dashboard.ecommerce.recent-orders />
+      <x-main.dashboard.ecommerce.recent-orders :tasks="$dashboardData['recentTasks']" />
     </div>
   </div>
 @endsection

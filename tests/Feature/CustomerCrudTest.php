@@ -72,11 +72,13 @@ it('shows customer details and edit form', function () {
         'status' => 'Prospect',
         'created_by' => $user->id,
     ]);
+    $customer->forceFill(['created_at' => '2026-12-25 14:30:00'])->save();
 
     $this->actingAs($user)
         ->get(route('customers.show', $customer))
         ->assertOk()
-        ->assertSee('PT Maju Jaya');
+        ->assertSee('PT Maju Jaya')
+        ->assertSee('25 Desember 2026, 14:30');
 
     $this->actingAs($user)
         ->get(route('customers.edit', $customer))

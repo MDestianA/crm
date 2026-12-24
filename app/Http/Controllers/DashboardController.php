@@ -57,6 +57,7 @@ class DashboardController extends Controller
                 'customerTotal' => Customer::count(),
                 'taskCompletionRate' => $taskTotal === 0 ? 0 : (int) round($completedTaskTotal / $taskTotal * 100),
                 'customerStatuses' => $statuses->all(),
+                'recentTasks' => Task::with('assignee')->latest()->orderByDesc('id')->limit(5)->get(),
             ],
         ]);
     }

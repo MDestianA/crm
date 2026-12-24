@@ -38,7 +38,7 @@
             </div>
             <div>
                 <dt class="text-sm text-gray-500 dark:text-gray-400">{{ __('Created At') }}</dt>
-                <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-white/90">{{ $contact->created_at?->format('M d, Y H:i') }}</dd>
+                <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-white/90">{{ $contact->created_at?->locale('id')->translatedFormat('d F Y, H:i') }}</dd>
             </div>
         </dl>
     </div>

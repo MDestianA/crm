@@ -1,17 +1,3 @@
-@php
-    $notifications = [
-        ['id' => '1', 'name' => 'Terry Franci', 'avatar' => '/assets/images/user/user-02.jpg', 'timeKey' => 'minAgo', 'timeCount' => 5, 'status' => 'online'],
-        ['id' => '2', 'name' => 'Alena Franci', 'avatar' => '/assets/images/user/user-03.jpg', 'timeKey' => 'minAgo', 'timeCount' => 8, 'status' => 'online'],
-        ['id' => '3', 'name' => 'Jocelyn Kenter', 'avatar' => '/assets/images/user/user-04.jpg', 'timeKey' => 'minAgo', 'timeCount' => 15, 'status' => 'online'],
-        ['id' => '4', 'name' => 'Brandon Philips', 'avatar' => '/assets/images/user/user-05.jpg', 'timeKey' => 'hrAgo', 'timeCount' => 1, 'status' => 'offline'],
-        ['id' => '5', 'name' => 'Terry Franci', 'avatar' => '/assets/images/user/user-02.jpg', 'timeKey' => 'minAgo', 'timeCount' => 5, 'status' => 'online'],
-        ['id' => '6', 'name' => 'Alena Franci', 'avatar' => '/assets/images/user/user-03.jpg', 'timeKey' => 'minAgo', 'timeCount' => 8, 'status' => 'online'],
-        ['id' => '7', 'name' => 'Jocelyn Kenter', 'avatar' => '/assets/images/user/user-04.jpg', 'timeKey' => 'minAgo', 'timeCount' => 15, 'status' => 'online'],
-        ['id' => '8', 'name' => 'Brandon Philips', 'avatar' => '/assets/images/user/user-05.jpg', 'timeKey' => 'hrAgo', 'timeCount' => 1, 'status' => 'offline'],
-    ];
-    $initials = fn (string $name) => strtoupper(collect(explode(' ', $name))->map(fn ($n) => mb_substr($n, 0, 1))->take(2)->implode(''));
-@endphp
-
 <div class="contents" x-data="{ notifying: true }">
     <x-ui.dropdown-menu>
         <x-ui.dropdown-menu.trigger as-child>
@@ -35,32 +21,33 @@
 
             <div class="h-96 overflow-y-auto overflow-x-hidden custom-scrollbar">
                 <div class="flex flex-col pe-2">
-                    @foreach ($notifications as $item)
-                        <x-ui.dropdown-menu.item class="flex items-start gap-3 rounded-lg p-3 hover:bg-gray-100">
-                            <x-ui.avatar size="default">
-                                <x-ui.avatar.image :src="$item['avatar']" :alt="$item['name']" />
-                                <x-ui.avatar.fallback>{{ $initials($item['name']) }}</x-ui.avatar.fallback>
-                                <x-ui.avatar.badge :variant="$item['status']" />
-                            </x-ui.avatar>
+                    @foreach ($recentTasks as $task)
+                        <x-ui.dropdown-menu.item :to="route('tasks.show', $task)" class="items-start rounded-lg p-3 hover:bg-gray-100">
                             <span class="block flex-1 text-start">
-                                <span class="mb-1.5 block space-x-1 text-sm text-gray-500">
-                                    <span class="font-medium text-gray-800">{{ $item['name'] }}</span>
-                                    <span>{{ __('header.notifications.requestsPermission') }}</span>
-                                    <span class="font-medium text-gray-800">Project - Nganter App</span>
-                                </span>
-                                <span class="flex items-center gap-2 text-xs text-gray-500">
-                                    <span>{{ __('header.notifications.project') }}</span>
-                                    <x-svg.dot class="size-2 text-gray-400" />
-                                    <span>{{ str_replace('{count}', $item['timeCount'], __('header.notifications.' . $item['timeKey'])) }}</span>
-                                </span>
+                                <span class="block text-xs font-medium uppercase text-brand-600">{{ __('Task') }}</span>
+                                <span class="mt-1 block text-sm font-medium text-gray-800">{{ $task->title }}</span>
+                                <span class="mt-1 block text-xs text-gray-500">{{ $task->created_at?->locale('id')->translatedFormat('d F Y, H:i') }}</span>
                             </span>
                         </x-ui.dropdown-menu.item>
                         <x-ui.dropdown-menu.separator class="my-0.5 bg-gray-100 last-of-type:hidden" />
                     @endforeach
+                    @foreach ($recentNotes as $note)
+                        <x-ui.dropdown-menu.item :to="route('notes.show', $note)" class="items-start rounded-lg p-3 hover:bg-gray-100">
+                            <span class="block flex-1 text-start">
+                                <span class="block text-xs font-medium uppercase text-success-600">{{ __('Note') }}</span>
+                                <span class="mt-1 block text-sm font-medium text-gray-800">{{ $note->title }}</span>
+                                <span class="mt-1 block text-xs text-gray-500">{{ $note->created_at?->locale('id')->translatedFormat('d F Y, H:i') }}</span>
+                            </span>
+                        </x-ui.dropdown-menu.item>
+                        <x-ui.dropdown-menu.separator class="my-0.5 bg-gray-100 last-of-type:hidden" />
+                    @endforeach
+                    @if ($recentTasks->isEmpty() && $recentNotes->isEmpty())
+                        <p class="p-3 text-sm text-gray-500">{{ __('No recent tasks or notes.') }}</p>
+                    @endif
                 </div>
             </div>
 
-            <x-ui.button as="a" href="/" variant="outline" size="default" class="mt-3 w-full" x-on:click="close()">
+            <x-ui.button as="a" href="{{ route('tasks.index') }}" variant="outline" size="default" class="mt-3 w-full" x-on:click="close()">
                 {{ __('header.notifications.viewAll') }}
             </x-ui.button>
         </x-ui.dropdown-menu.content>

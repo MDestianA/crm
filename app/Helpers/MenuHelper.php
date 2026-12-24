@@ -10,7 +10,7 @@ class MenuHelper
         [
             'icon' => 'dashboard',
             'name' => 'Dashboard',
-            'path' => '/ecommerce',
+            'path' => '/account/ecommerce',
         ],
         [
             'icon' => 'user-profile',

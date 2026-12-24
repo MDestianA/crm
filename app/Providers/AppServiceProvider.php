@@ -4,7 +4,10 @@ namespace App\Providers;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use App\Models\Note;
+use App\Models\Task;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -25,6 +28,13 @@ class AppServiceProvider extends ServiceProvider
         if (config('app.env') === 'production') {
             URL::forceScheme('https');
         }
+
+        View::composer('components.header.notification-dropdown', function ($view): void {
+            $view->with([
+                'recentTasks' => Task::with('assignee')->latest()->orderByDesc('id')->limit(5)->get(),
+                'recentNotes' => Note::with(['customer', 'user'])->latest()->orderByDesc('id')->limit(5)->get(),
+            ]);
+        });
 
         // Blade Component Aliases for main feature modules
         Blade::anonymousComponentPath(resource_path('views/components/main/dashboard'), 'dashboard');
