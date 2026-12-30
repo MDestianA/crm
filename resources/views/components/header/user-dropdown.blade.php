@@ -19,7 +19,7 @@
         <x-ui.dropdown-menu.separator />
 
       
-        <x-ui.dropdown-menu.item to="/profile">
+        <x-ui.dropdown-menu.item :to="Auth::user()->role === 'Staff' ? route('karyawan.profile.edit') : route('profile.edit')">
             <x-svg.gear class="size-6" />
             {{ __('userDropdown.accountSettings') }}
         </x-ui.dropdown-menu.item>

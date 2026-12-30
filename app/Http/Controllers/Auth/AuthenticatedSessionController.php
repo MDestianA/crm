@@ -28,6 +28,12 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        $user = $request->user();
+
+        if ($user?->role === 'Staff') {
+            return redirect()->route('staff.ecommerce');
+        }
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 

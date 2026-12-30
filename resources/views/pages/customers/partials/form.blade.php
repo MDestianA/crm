@@ -1,11 +1,19 @@
 @php($editing = isset($customer))
 
 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-    <div>
-        <label for="customer_code" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Customer Code') }} <span class="text-error-500">*</span></label>
-        <input id="customer_code" name="customer_code" type="text" value="{{ old('customer_code', $customer->customer_code ?? '') }}" required class="w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90">
-        @error('customer_code')<p class="mt-1 text-sm text-error-500">{{ $message }}</p>@enderror
-    </div>
+    @if ($editing)
+        <div>
+            <label for="customer_code" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Customer Code') }}</label>
+            <input id="customer_code" type="text" value="{{ $customer->customer_code }}" readonly class="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-2.5 text-sm text-gray-600 shadow-theme-xs dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">
+        </div>
+    @else
+        <div>
+            <span class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Customer Code') }}</span>
+            <p class="rounded-lg border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm text-gray-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400">
+                {{ __('Customer code is generated automatically when saved.') }}
+            </p>
+        </div>
+    @endif
 
     <div>
         <label for="name" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Customer Name') }} <span class="text-error-500">*</span></label>

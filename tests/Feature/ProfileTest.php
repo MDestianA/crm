@@ -10,6 +10,12 @@ test('profile page is displayed', function () {
         ->get('/account/profile');
 
     $response->assertOk();
+    $response->assertSee('id="sidebar"', false)
+        ->assertSee('<header', false)
+        ->assertSee('Profile Information')
+        ->assertSee('bg-brand-500')
+        ->assertSee('dark:bg-gray-900')
+        ->assertSee('action="'.route('profile.update').'"', false);
 });
 
 test('profile information can be updated', function () {

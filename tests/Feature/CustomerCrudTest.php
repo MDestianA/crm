@@ -14,7 +14,9 @@ it('shows the customer list and create page to authenticated users', function ()
     $this->actingAs($user)
         ->get(route('customers.create'))
         ->assertOk()
-        ->assertSee('Create Customer');
+        ->assertSee('Create Customer')
+        ->assertSee('Customer code is generated automatically when saved.')
+        ->assertDontSee('name="customer_code"', false);
 });
 
 it('creates a customer and attributes it to the authenticated user', function () {
@@ -22,7 +24,6 @@ it('creates a customer and attributes it to the authenticated user', function ()
 
     $this->actingAs($user)
         ->post(route('customers.store'), [
-            'customer_code' => 'CUS001',
             'name' => 'PT Maju Jaya',
             'email' => 'hello@maju.test',
             'phone' => '08123456789',

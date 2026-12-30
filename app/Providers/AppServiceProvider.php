@@ -30,9 +30,18 @@ class AppServiceProvider extends ServiceProvider
         }
 
         View::composer('components.header.notification-dropdown', function ($view): void {
+            $user = auth()->user();
+            $tasks = Task::with('assignee');
+            $notes = Note::with(['customer', 'user']);
+
+            if ($user?->role === 'Staff') {
+                $tasks->where('assigned_to', $user->id);
+                $notes->where('user_id', $user->id);
+            }
+
             $view->with([
-                'recentTasks' => Task::with('assignee')->latest()->orderByDesc('id')->limit(5)->get(),
-                'recentNotes' => Note::with(['customer', 'user'])->latest()->orderByDesc('id')->limit(5)->get(),
+                'recentTasks' => $tasks->latest()->orderByDesc('id')->limit(5)->get(),
+                'recentNotes' => $notes->latest()->orderByDesc('id')->limit(5)->get(),
             ]);
         });
 

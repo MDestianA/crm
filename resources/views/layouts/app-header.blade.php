@@ -24,11 +24,7 @@
                 <x-svg.menu-two x-show="!$store.sidebar.isMobileOpen" class="size-auto! rtl:-scale-x-100" />
             </x-ui.button>
 
-            <!-- Logo (mobile only) -->
-            <a href="/" class="xl:hidden">
-                <img width="154" height="32" class="dark:hidden" src="/assets/images/logo/logo.svg" alt="Logo" />
-                <img width="154" height="32" class="hidden" src="/assets/images/logo/logo-dark.svg" alt="Logo" />
-            </a>
+          
 
             <!-- Application menu toggle (mobile only) -->
             <x-ui.button variant="ghost" size="icon" aria-label="Toggle application menu"

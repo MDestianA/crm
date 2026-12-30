@@ -3,10 +3,16 @@
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\KaryawanContactsController;
+use App\Http\Controllers\KaryawanCustomerController;
+use App\Http\Controllers\KaryawanDashboardController;
+use App\Http\Controllers\KaryawanProfilController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ActivityController;
+use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\NoteController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -23,6 +29,7 @@ Route::resource('contacts', ContactController::class)->middleware('auth');
 Route::resource('activities', ActivityController::class)->middleware('auth');
 Route::resource('tasks', TaskController::class)->middleware('auth');
 Route::resource('notes', NoteController::class)->middleware('auth');
+Route::resource('users', UserController::class)->middleware('auth');
 
 Route::middleware('auth')->prefix('account')->group(function () {
     Route::get('/ecommerce', DashboardController::class)->name('dashboard');
@@ -36,6 +43,28 @@ Route::middleware('auth')->prefix('account')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 });
+
+Route::middleware('auth')->prefix('karyawan')->group(function () {
+    Route::get('/ecommerce', KaryawanDashboardController::class)->name('staff.ecommerce');
+
+    Route::resource('customers', KaryawanCustomerController::class)
+        ->names('karyawan.customers');
+    Route::resource('contacts', KaryawanContactsController::class)
+        ->names('karyawan.contacts');
+
+    Route::get('/profile', [KaryawanProfilController::class, 'edit'])
+        ->name('karyawan.profile.edit');
+
+    Route::patch('/profile', [KaryawanProfilController::class, 'update'])
+        ->name('karyawan.profile.update');
+
+    Route::delete('/profile', [KaryawanProfilController::class, 'destroy'])
+        ->name('karyawan.profile.destroy');
+
+    Route::put('/password', [PasswordController::class, 'update'])
+        ->name('karyawan.password.update');
+});
+
 
 require __DIR__.'/auth.php';
 

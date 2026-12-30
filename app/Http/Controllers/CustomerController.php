@@ -37,7 +37,6 @@ class CustomerController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'customer_code' => ['required', 'string', 'max:255', 'unique:customers,customer_code'],
             'name' => ['required', 'string', 'max:255'],
             'email' => ['nullable', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:255'],
@@ -46,7 +45,10 @@ class CustomerController extends Controller
             'status' => ['required', 'in:Prospect,Active,Inactive'],
         ]);
 
-        $request->user()->customersCreated()->create($validated);
+        Customer::createWithGeneratedCode([
+            ...$validated,
+            'created_by' => $request->user()->id,
+        ]);
 
         return to_route('customers.index')->with('status', __('Customer created successfully.'));
     }
@@ -64,7 +66,6 @@ class CustomerController extends Controller
     public function update(Request $request, Customer $customer): RedirectResponse
     {
         $validated = $request->validate([
-            'customer_code' => ['required', 'string', 'max:255', 'unique:customers,customer_code,'.$customer->id],
             'name' => ['required', 'string', 'max:255'],
             'email' => ['nullable', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:255'],
