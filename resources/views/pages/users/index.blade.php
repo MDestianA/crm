@@ -37,7 +37,7 @@
                             <td class="px-5 py-4"><div class="flex items-center gap-3 text-sm">
                                 <a href="{{ route('users.edit', $user) }}" class="font-medium text-brand-600">{{ __('Edit') }}</a>
                                 @if ($user->isNot(auth()->user()))
-                                    <form method="POST" action="{{ route('users.destroy', $user) }}" onsubmit="return confirm(@js(__('Are you sure you want to delete this user?')))" class="inline">@csrf @method('DELETE')<button type="submit" class="font-medium text-error-600">{{ __('Delete') }}</button></form>
+                                    <x-common.delete-confirmation :action="route('users.destroy', $user)" :message="__('Are you sure you want to delete this user?')" buttonClass="font-medium text-error-600" />
                                 @endif
                             </div></td>
                         </tr>

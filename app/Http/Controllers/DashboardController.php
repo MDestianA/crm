@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Activity;
-use App\Models\Contact;
 use App\Models\Customer;
 use App\Models\Task;
+use App\Support\MonthlyCounts;
 use Carbon\CarbonImmutable;
 use Illuminate\View\View;
 
@@ -25,19 +24,20 @@ class DashboardController extends Controller
             ];
         }
 
-        $customersByMonth = [];
-        $contactsByMonth = [];
-        $activitiesByMonth = [];
-        $completedTasksByMonth = [];
-
-        foreach ($months as $month) {
-            $customersByMonth[] = Customer::whereBetween('created_at', [$month['start'], $month['end']])->count();
-            $contactsByMonth[] = Contact::whereBetween('created_at', [$month['start'], $month['end']])->count();
-            $activitiesByMonth[] = Activity::whereBetween('activity_at', [$month['start'], $month['end']])->count();
-            $completedTasksByMonth[] = Task::where('status', 'Completed')
-                ->whereBetween('updated_at', [$month['start'], $month['end']])
-                ->count();
-        }
+        $toMonthlySeries = fn (array $counts) => array_map(
+            fn (array $month) => $counts[$month['start']->format('Y-m')] ?? 0,
+            $months,
+        );
+        $customersByMonth = $toMonthlySeries(MonthlyCounts::forPeriod('customers', 'created_at', $start, $end));
+        $contactsByMonth = $toMonthlySeries(MonthlyCounts::forPeriod('contacts', 'created_at', $start, $end));
+        $activitiesByMonth = $toMonthlySeries(MonthlyCounts::forPeriod('activities', 'activity_at', $start, $end));
+        $completedTasksByMonth = $toMonthlySeries(MonthlyCounts::forPeriod(
+            'tasks',
+            'updated_at',
+            $start,
+            $end,
+            fn ($query) => $query->where('status', 'Completed'),
+        ));
 
         $taskTotal = Task::count();
         $completedTaskTotal = Task::where('status', 'Completed')->count();

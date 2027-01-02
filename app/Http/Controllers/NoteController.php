@@ -18,6 +18,9 @@ class NoteController extends Controller
     {
         $notes = Note::query()
             ->with(['customer', 'user'])
+            ->when($request->user()->role === 'Staff', function ($query) use ($request) {
+                $query->where('user_id', $request->user()->id);
+            })
             ->when($request->filled('search'), function ($query) use ($request) {
                 $search = $request->string('search')->trim()->toString();
 

@@ -7,6 +7,9 @@ use App\Http\Controllers\KaryawanContactsController;
 use App\Http\Controllers\KaryawanCustomerController;
 use App\Http\Controllers\KaryawanDashboardController;
 use App\Http\Controllers\KaryawanProfilController;
+use App\Http\Controllers\KaryawanNoteController;
+use App\Http\Controllers\KaryawanActivityController;
+use App\Http\Controllers\KaryawanTaskController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\Auth\PasswordController;
@@ -49,8 +52,18 @@ Route::middleware('auth')->prefix('karyawan')->group(function () {
 
     Route::resource('customers', KaryawanCustomerController::class)
         ->names('karyawan.customers');
+
     Route::resource('contacts', KaryawanContactsController::class)
         ->names('karyawan.contacts');
+
+    Route::resource('activities', KaryawanActivityController::class)
+        ->names('karyawan.activities');
+
+    Route::resource('tasks', KaryawanTaskController::class)
+        ->names('karyawan.tasks');
+
+    Route::resource('notes', KaryawanNoteController::class)
+        ->names('karyawan.notes');
 
     Route::get('/profile', [KaryawanProfilController::class, 'edit'])
         ->name('karyawan.profile.edit');

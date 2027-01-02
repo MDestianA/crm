@@ -1,10 +1,7 @@
-<div class="contents" x-data="{ notifying: true }">
+<div class="contents">
     <x-ui.dropdown-menu>
         <x-ui.dropdown-menu.trigger as-child>
-            <x-ui.button variant="outline" size="icon-lg" class="relative" aria-label="Toggle notifications" x-on:click.capture="notifying = false">
-                <span x-bind:class="notifying ? 'flex' : 'hidden'" class="absolute end-0 -top-0.5 z-10 h-2 w-2 translate-x-1/2 rounded-full bg-orange-400 rtl:-translate-x-1/2">
-                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75"></span>
-                </span>
+            <x-ui.button variant="outline" size="icon-lg" aria-label="Toggle notifications">
                 <x-svg.bell class="size-auto!" />
             </x-ui.button>
         </x-ui.dropdown-menu.trigger>

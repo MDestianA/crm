@@ -7,6 +7,7 @@ use App\Models\Contact;
 use App\Models\Customer;
 use App\Models\Note;
 use App\Models\Task;
+use App\Support\MonthlyCounts;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -32,40 +33,33 @@ class KaryawanDashboardController extends Controller
             ];
         }
 
-        // Data grafik
-        $customersByMonth = [];
-        $contactsByMonth = [];
-        $activitiesByMonth = [];
-        $completedTasksByMonth = [];
-
-        foreach ($months as $month) {
-
-            $customersByMonth[] = Customer::whereBetween(
-    'created_at',
-    [$month['start'], $month['end']]
-)->count();
-
-            $contactsByMonth[] = Contact::whereHas('customer', fn ($query) =>
-                $query->where('created_by', $userId)
-            )->whereBetween('created_at', [$month['start'], $month['end']])->count();
-
-            // Activity milik Staff yang login
-            $activitiesByMonth[] = Activity::where('user_id', $userId)
-                ->whereBetween(
-                    'activity_at',
-                    [$month['start'], $month['end']]
-                )
-                ->count();
-
-            // Task yang ditugaskan kepada Staff yang login
-            $completedTasksByMonth[] = Task::where('assigned_to', $userId)
-                ->where('status', 'Completed')
-                ->whereBetween(
-                    'updated_at',
-                    [$month['start'], $month['end']]
-                )
-                ->count();
-        }
+        $toMonthlySeries = fn (array $counts) => array_map(
+            fn (array $month) => $counts[$month['start']->format('Y-m')] ?? 0,
+            $months,
+        );
+        $customersByMonth = $toMonthlySeries(MonthlyCounts::forPeriod('customers', 'created_at', $start, $end));
+        $contactsByMonth = $toMonthlySeries(MonthlyCounts::forPeriod(
+            'contacts',
+            'contacts.created_at',
+            $start,
+            $end,
+            fn ($query) => $query->join('customers', 'contacts.customer_id', '=', 'customers.id')
+                ->where('customers.created_by', $userId),
+        ));
+        $activitiesByMonth = $toMonthlySeries(MonthlyCounts::forPeriod(
+            'activities',
+            'activity_at',
+            $start,
+            $end,
+            fn ($query) => $query->where('user_id', $userId),
+        ));
+        $completedTasksByMonth = $toMonthlySeries(MonthlyCounts::forPeriod(
+            'tasks',
+            'updated_at',
+            $start,
+            $end,
+            fn ($query) => $query->where('assigned_to', $userId)->where('status', 'Completed'),
+        ));
 
         // Total Task Staff
         $taskTotal = Task::where('assigned_to', $userId)->count();

@@ -56,11 +56,7 @@
                                 <div class="flex items-center gap-3 text-sm">
                                     <a href="{{ route('karyawan.contacts.show', $contact) }}" class="font-medium text-gray-600 hover:text-brand-600 dark:text-gray-300">{{ __('View') }}</a>
                                     <a href="{{ route('karyawan.contacts.edit', $contact) }}" class="font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400">{{ __('Edit') }}</a>
-                                    <form method="POST" action="{{ route('karyawan.contacts.destroy', $contact) }}" onsubmit="return confirm(@js(__('Are you sure you want to delete this contact?')))" class="inline">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="font-medium text-error-600 hover:text-error-700 dark:text-error-400">{{ __('Delete') }}</button>
-                                    </form>
+                                    <x-common.delete-confirmation :action="route('karyawan.contacts.destroy', $contact)" :message="__('Are you sure you want to delete this contact?')" />
                                 </div>
                             </td>
                         </tr>

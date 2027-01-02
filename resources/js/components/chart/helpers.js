@@ -31,20 +31,19 @@ export const areaTooltip = ({ series: chartSeries, dataPointIndex, w }) => {
             const color = colors[idx] ?? '#465FFF';
             const formattedVal = typeof val === 'number' ? val.toLocaleString() : (val ?? '');
             return `
-                <div class="flex items-center gap-2">
+                <div class="flex w-full items-center justify-between gap-3">
                   <div class="flex items-center gap-1.5">
                     <span class="size-1.5 rounded-full shrink-0" style="background-color: ${color}"></span>
-                    <span class="w-13 text-xs text-gray-800 dark:text-white/90">${s.name ?? ''}</span>
-                    <span class="text-xs font-medium text-gray-400 dark:text-gray-500">:</span>
+                    <span class="min-w-24 whitespace-nowrap text-xs text-gray-800 dark:text-white/90">${s.name ?? ''}</span>
                   </div>
-                  <span class="text-xs font-medium text-gray-800 dark:text-white/90">${formattedVal}</span>
+                  <span class="shrink-0 text-xs font-medium text-gray-800 dark:text-white/90">${formattedVal}</span>
                 </div>
               `;
         })
         .join('');
 
     return `
-            <div class="min-w-32.5">
+            <div class="min-w-52">
               <p class="mb-1 text-[10px] leading-4 text-gray-500 dark:text-gray-400">${category}</p>
               <div class="flex flex-col gap-1">
                 ${rows}

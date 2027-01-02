@@ -10,6 +10,8 @@ it('renders the staff profile settings with working staff routes', function () {
         ->get(route('karyawan.profile.edit'))
         ->assertOk()
         ->assertSee('Profile Information')
+        ->assertSee('dark:text-white/90', false)
+        ->assertSee('dark:bg-gray-900', false)
         ->assertSee('action="'.route('karyawan.profile.update').'"', false)
         ->assertSee('action="'.route('karyawan.password.update').'"', false)
         ->assertSee('action="'.route('karyawan.profile.destroy').'"', false);
@@ -17,7 +19,8 @@ it('renders the staff profile settings with working staff routes', function () {
     $this->actingAs($staff)
         ->get(route('staff.ecommerce'))
         ->assertOk()
-        ->assertSee('href="'.route('karyawan.profile.edit').'"', false);
+        ->assertSee('href="'.route('karyawan.profile.edit').'"', false)
+        ->assertDontSee('animate-ping', false);
 });
 
 it('allows staff to update their profile information and password', function () {

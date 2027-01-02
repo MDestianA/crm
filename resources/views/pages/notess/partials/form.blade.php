@@ -25,7 +25,6 @@
         @enderror
     </div>
 
-    <div>
     {{-- Title --}}
     <div>
         <label for="title" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">

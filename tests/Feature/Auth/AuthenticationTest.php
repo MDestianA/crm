@@ -22,7 +22,8 @@ test('registration screen uses the existing fullscreen template', function () {
     $response = $this->get('/register');
 
     $response->assertOk();
-    $response->assertSee('bg-brand-950');
+    $response->assertSee('Sign Up');
+    $response->assertDontSee('bg-brand-950');
     $response->assertSee('action="'.route('register').'"', false);
 });
 

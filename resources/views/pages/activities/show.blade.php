@@ -40,6 +40,10 @@
                 <dt class="text-sm text-gray-500 dark:text-gray-400">{{ __('Description') }}</dt>
                 <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-white/90">{{ $activity->description ?: '—' }}</dd>
             </div>
+            <div>
+                <dt class="text-sm text-gray-500 dark:text-gray-400">{{ __('Staff Name') }}</dt>
+                <dd class="mt-1 text-sm font-medium text-gray-800 dark:text-white/90">{{ $activity->user?->name ?: '—' }}</dd>
+            </div>
         </dl>
     </div>
 @endsection
